@@ -49,13 +49,15 @@ export default function MobileHeader({
           <img
             src={ASSETS.logo}
             alt="Playinexchange Official Logo"
+            width={120}
+            height={58}
             className="h-[58px] w-auto object-contain"
           />
         </button>
 
         {/* Animated Snowman sitting on snow bank left of SIGN UP */}
         <div className="animate-snowman pointer-events-none relative z-20 ml-auto mr-1 mt-3 hidden sm:block">
-          <svg viewBox="0 0 44 52" className="h-[46px] w-[38px] drop-shadow">
+          <svg viewBox="0 0 44 52" className="h-[46px] w-[38px] drop-shadow" aria-hidden="true">
             {/* Arms */}
             <path
               d="M11 29 L3 23 M11 29 L5 21 M33 29 L41 23 M33 29 L39 21"
@@ -103,6 +105,8 @@ export default function MobileHeader({
             <img
               src={ASSETS.signUpBtn}
               alt="Sign Up"
+              width={110}
+              height={46}
               className="h-[46px] w-auto object-contain"
             />
           </button>
@@ -115,6 +119,8 @@ export default function MobileHeader({
             <img
               src={ASSETS.loginBtn}
               alt="Login"
+              width={110}
+              height={46}
               className="h-[46px] w-auto object-contain"
             />
           </button>

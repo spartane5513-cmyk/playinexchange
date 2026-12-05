@@ -224,7 +224,9 @@ export default function BottomNav({
                     <>
                       <img
                         src={item.icon}
-                        alt={item.label}
+                        alt=""
+                        width={25}
+                        height={25}
                         className="h-[25px] w-[25px] object-contain drop-shadow"
                       />
                       <span

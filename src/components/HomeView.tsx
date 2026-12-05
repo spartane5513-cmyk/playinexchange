@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import { ASSETS, AppTab, HOME_CARDS, PROMO_BANNERS } from "@/data/siteData";
 
 interface HomeViewProps {
@@ -39,10 +40,15 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               onClick={() => onNavigate(banner.targetTab || "home")}
               className="w-full shrink-0 cursor-pointer"
             >
-              <img
+              <Image
                 src={banner.src}
                 alt={banner.alt}
-                className="aspect-[1080/309] w-full object-cover"
+                width={1080}
+                height={309}
+                priority={idx === 0}
+                loading={idx === 0 ? "eager" : "lazy"}
+                sizes="(max-width: 768px) 100vw, 550px"
+                className="aspect-[1080/309] h-auto w-full object-cover"
               />
             </button>
           ))}
@@ -72,17 +78,15 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
 
         {/* Christmas Sleigh, Gifts & Pine Trees Overlay */}
         <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between px-3">
-          {/* Gift Boxes Left */}
-          <svg viewBox="0 0 56 36" className="h-7 w-11 drop-shadow">
+          <svg viewBox="0 0 56 36" className="h-7 w-11 drop-shadow" aria-hidden="true">
             <rect x="4" y="14" width="22" height="18" rx="2" fill="#e11d48" />
             <rect x="13" y="14" width="4" height="18" fill="#fbbf24" />
             <rect x="4" y="21" width="22" height="4" fill="#fbbf24" />
             <rect x="28" y="20" width="16" height="12" rx="1.5" fill="#dc2626" />
             <rect x="34" y="20" width="3.5" height="12" fill="#fde047" />
           </svg>
-          {/* Gliding Santa Sleigh */}
           <div className="animate-sleigh mb-0.5 mr-6">
-            <svg viewBox="0 0 64 42" className="h-8 w-12 drop-shadow-md">
+            <svg viewBox="0 0 64 42" className="h-8 w-12 drop-shadow-md" aria-hidden="true">
               <circle cx="34" cy="14" r="6" fill="#fde68a" />
               <path d="M27 11 Q34 2 41 11 Z" fill="#dc2626" />
               <rect x="26" y="10" width="16" height="2.5" rx="1" fill="#fff" />
@@ -100,8 +104,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               />
             </svg>
           </div>
-          {/* Snow-covered Pine Trees Right */}
-          <svg viewBox="0 0 64 42" className="h-8 w-12 drop-shadow">
+          <svg viewBox="0 0 64 42" className="h-8 w-12 drop-shadow" aria-hidden="true">
             <polygon points="24,6 10,34 38,34" fill="#15803d" />
             <polygon points="24,6 17,18 31,18" fill="#ffffff" opacity="0.85" />
             <polygon points="44,12 32,36 56,36" fill="#166534" />
@@ -123,10 +126,18 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
                 : "col-span-1 aspect-[1080/840]"
             }`}
           >
-            <img
+            <Image
               src={card.img}
-              alt={card.title}
-              loading="lazy"
+              alt=""
+              width={card.fullWidth ? 1080 : 540}
+              height={card.fullWidth ? 414 : 420}
+              priority={card.id === 1}
+              loading={card.id <= 5 ? "eager" : "lazy"}
+              sizes={
+                card.fullWidth
+                  ? "(max-width: 768px) 100vw, 550px"
+                  : "(max-width: 768px) 50vw, 275px"
+              }
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
             />
 
@@ -167,6 +178,8 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               <img
                 src={ASSETS.liveIcon}
                 alt="Live"
+                width={66}
+                height={29}
                 className="pointer-events-none absolute right-2 top-2 h-[32px] w-auto object-contain drop-shadow"
               />
             )}

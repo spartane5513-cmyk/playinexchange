@@ -36,9 +36,15 @@ export const metadata: Metadata = {
     "sports exchange",
   ],
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
-    apple: "/favicon.ico",
+    icon: [
+      { url: "/favicon.ico?v=3", type: "image/x-icon" },
+      {
+        url: "https://d1gvwx1uptx1i3.cloudfront.net/pi/pd262026/images/favicon.ico",
+        type: "image/x-icon",
+      },
+    ],
+    shortcut: "/favicon.ico?v=3",
+    apple: "/favicon.ico?v=3",
   },
   other: {
     "msapplication-TileColor": "#0684F2",

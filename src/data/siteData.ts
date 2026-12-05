@@ -16,6 +16,14 @@ export interface GameCard {
 
 export type AppTab = "home" | "exch" | "sports" | "in-play" | "casino" | "slots";
 
+export const WHATSAPP_URL = "https://wa.me/917424955761";
+
+export function openWhatsApp() {
+  if (typeof window !== "undefined") {
+    window.open(WHATSAPP_URL, "_blank", "noopener,noreferrer");
+  }
+}
+
 export const ASSETS = {
   desktopBanner:
     "https://d1gvwx1uptx1i3.cloudfront.net/pi/pd262026/images/desktopbanner.jpg",
@@ -391,7 +399,7 @@ export const DESKTOP_SOCIALS = [
   {
     name: "Whatsapp",
     icon: "https://d2g8jl9s27zu.cloudfront.net/picdn/social_icons/sw1.svg",
-    href: "https://wa.me/918369207685",
+    href: "https://wa.me/917424955761",
   },
   {
     name: "Facebook",
@@ -429,7 +437,7 @@ export const MOBILE_SOCIALS = [
   {
     name: "Whatsapp",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/pd262026/images/social/whatsapp.svg",
-    href: "https://wa.me/918369207685",
+    href: "https://wa.me/917424955761",
   },
   {
     name: "Telegram",

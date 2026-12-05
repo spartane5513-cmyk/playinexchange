@@ -83,6 +83,60 @@ body {
   animation: marqueeScroll 35s linear infinite;
 }
 
+@keyframes snowmanBob {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(2deg);
+  }
+}
+
+@keyframes sleighGlide {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(6px) translateY(-2px);
+  }
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translateY(-10px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(72px);
+    opacity: 0;
+  }
+}
+
+.animate-snowman {
+  animation: snowmanBob 2.4s ease-in-out infinite;
+}
+
+.animate-sleigh {
+  animation: sleighGlide 3.2s ease-in-out infinite;
+}
+
+.animate-snowfall-1 {
+  animation: snowFall 3.5s linear infinite;
+}
+
+.animate-snowfall-2 {
+  animation: snowFall 4.2s linear 1.2s infinite;
+}
+
+.animate-snowfall-3 {
+  animation: snowFall 3.8s linear 2.1s infinite;
+}
+
 /* Custom slim scrollbar */
 .slim-scroll::-webkit-scrollbar {
   width: 5px;

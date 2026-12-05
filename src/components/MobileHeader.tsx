@@ -1,25 +1,13 @@
 "use client";
 
 import React from "react";
-import { ASSETS, AppTab } from "@/data/siteData";
+import { ASSETS, AppTab, openWhatsApp } from "@/data/siteData";
 
 interface MobileHeaderProps {
-  user: string | null;
-  balance: number;
-  onOpenSignUp: () => void;
-  onOpenLogin: () => void;
-  onOpenAccount: () => void;
   onNavigate: (tab: AppTab) => void;
 }
 
-export default function MobileHeader({
-  user,
-  balance,
-  onOpenSignUp,
-  onOpenLogin,
-  onOpenAccount,
-  onNavigate,
-}: MobileHeaderProps) {
+export default function MobileHeader({ onNavigate }: MobileHeaderProps) {
   return (
     <div className="sticky top-0 z-30 w-full shrink-0 select-none">
       {/* Main Christmas Header */}
@@ -30,19 +18,23 @@ export default function MobileHeader({
             "linear-gradient(-180deg, rgb(65, 65, 65) 0%, rgb(0, 0, 0) 100%)",
         }}
       >
-        <div className="pointer-events-none absolute inset-0 opacity-30">
-          <span className="absolute left-[22%] top-2 text-[10px] text-white">
+        {/* Animated Falling Snowflakes */}
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <span className="animate-snowfall-1 absolute left-[18%] top-0 text-[10px] text-white/80">
             ❄
           </span>
-          <span className="absolute left-[48%] top-3 text-[8px] text-white">
+          <span className="animate-snowfall-2 absolute left-[38%] top-0 text-[8px] text-white/75">
             ✦
           </span>
-          <span className="absolute left-[72%] top-1.5 text-[10px] text-white">
+          <span className="animate-snowfall-3 absolute left-[52%] top-0 text-[11px] text-white/80">
+            ❄
+          </span>
+          <span className="animate-snowfall-1 absolute left-[78%] top-0 text-[9px] text-white/75">
             ❄
           </span>
         </div>
 
-        {/* Logo */}
+        {/* Logo -> Internal Home */}
         <button
           type="button"
           onClick={() => onNavigate("home")}
@@ -55,66 +47,83 @@ export default function MobileHeader({
           />
         </button>
 
-        {/* Auth Buttons OR Logged-in Balance */}
-        {!user ? (
-          <div className="relative z-10 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenSignUp}
-              className="cursor-pointer transition-transform active:scale-95"
-              aria-label="Sign Up"
-            >
-              <img
-                src={ASSETS.signUpBtn}
-                alt="Sign Up"
-                className="h-[46px] w-auto object-contain"
-              />
-            </button>
-            <button
-              type="button"
-              onClick={onOpenLogin}
-              className="cursor-pointer transition-transform active:scale-95"
-              aria-label="Login"
-            >
-              <img
-                src={ASSETS.loginBtn}
-                alt="Login"
-                className="h-[46px] w-auto object-contain"
-              />
-            </button>
-          </div>
-        ) : (
-          <div className="relative z-10 flex items-center gap-2">
-            <button
-              type="button"
-              onClick={onOpenAccount}
-              className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#ffb80c]/60 bg-black/75 px-3 py-1.5 text-left text-white"
-            >
-              <div>
-                <div className="text-[10px] font-medium text-[#ffb80c]">
-                  {user}
-                </div>
-                <div className="text-[13px] font-bold">
-                  ₹ {balance.toLocaleString("en-IN")}
-                </div>
-              </div>
-              <span className="rounded bg-[#ffb80c] px-2 py-0.5 text-[11px] font-bold text-black">
-                Wallet
-              </span>
-            </button>
-          </div>
-        )}
+        {/* Animated Snowman sitting on snow bank left of SIGN UP */}
+        <div className="animate-snowman pointer-events-none relative z-20 ml-auto mr-1 mt-3 hidden sm:block">
+          <svg viewBox="0 0 44 52" className="h-[46px] w-[38px] drop-shadow">
+            {/* Arms */}
+            <path
+              d="M11 29 L3 23 M11 29 L5 21 M33 29 L41 23 M33 29 L39 21"
+              stroke="#6b3e1b"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            {/* Bottom & Top Snowballs */}
+            <circle cx="22" cy="39" r="10.5" fill="#f7fbff" stroke="#d9e6f2" />
+            <circle cx="22" cy="24" r="8" fill="#ffffff" stroke="#d9e6f2" />
+            {/* Buttons */}
+            <circle cx="22" cy="36" r="1.2" fill="#222" />
+            <circle cx="22" cy="40" r="1.2" fill="#222" />
+            <circle cx="22" cy="44" r="1.2" fill="#222" />
+            {/* Eyes & Carrot Nose */}
+            <circle cx="19.5" cy="22.5" r="1" fill="#111" />
+            <circle cx="24.5" cy="22.5" r="1" fill="#111" />
+            <polygon points="22,23.5 26,24.5 22,25.5" fill="#f97316" />
+            {/* Smile */}
+            <path
+              d="M19.5 26.5 Q22 28.5 24.5 26.5"
+              fill="none"
+              stroke="#333"
+              strokeWidth="1"
+              strokeLinecap="round"
+            />
+            {/* Red Scarf */}
+            <rect x="14.5" y="29.5" width="15" height="3.8" rx="1.8" fill="#d9141e" />
+            <rect x="23" y="31" width="3.5" height="8" rx="1.2" fill="#b91c1c" />
+            {/* Santa Hat */}
+            <path d="M15 18 Q22 6 29 18 Z" fill="#d9141e" />
+            <rect x="14" y="16.5" width="16" height="3.5" rx="1.7" fill="#ffffff" />
+            <circle cx="29" cy="18" r="2.2" fill="#ffffff" />
+          </svg>
+        </div>
+
+        {/* Sign Up & Login SVG Buttons -> Redirect to WhatsApp */}
+        <div className="relative z-10 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openWhatsApp}
+            className="cursor-pointer transition-transform hover:brightness-105 active:scale-95"
+            aria-label="Sign Up on WhatsApp"
+          >
+            <img
+              src={ASSETS.signUpBtn}
+              alt="Sign Up"
+              className="h-[46px] w-auto object-contain"
+            />
+          </button>
+          <button
+            type="button"
+            onClick={openWhatsApp}
+            className="cursor-pointer transition-transform hover:brightness-105 active:scale-95"
+            aria-label="Login on WhatsApp"
+          >
+            <img
+              src={ASSETS.loginBtn}
+              alt="Login"
+              className="h-[46px] w-auto object-contain"
+            />
+          </button>
+        </div>
 
         {/* Bottom Snow Drift Overlay */}
         <svg
           viewBox="0 0 550 18"
           preserveAspectRatio="none"
-          className="pointer-events-none absolute bottom-0 left-0 h-[12px] w-full"
+          className="pointer-events-none absolute bottom-0 left-0 z-10 h-[12px] w-full"
         >
           <path
             d="M0,10 Q50,2 110,11 T220,9 T340,12 T450,7 T550,11 L550,18 L0,18 Z"
             fill="#ffffff"
-            opacity="0.95"
+            opacity="0.96"
           />
         </svg>
       </header>

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ASSETS, AppTab } from "@/data/siteData";
+import { ASSETS, AppTab, WHATSAPP_URL, openWhatsApp } from "@/data/siteData";
 
 const INPLAY_MENU_ITEMS: {
   label: string;
@@ -9,27 +9,27 @@ const INPLAY_MENU_ITEMS: {
   tab: AppTab;
 }[] = [
   {
-    label: "Exchange",
+    label: "Exchange - InPlay",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/exchange.svg",
     tab: "exch",
   },
   {
-    label: "Sports",
+    label: "Sportsbook - InPlay",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/sports-inplay.svg",
     tab: "in-play",
   },
   {
-    label: "Multi Market",
+    label: "MultiMarket",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/multimarket.svg",
     tab: "sports",
   },
   {
-    label: "Live Casino",
+    label: "Live-Casino",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/live-casino.svg",
     tab: "casino",
   },
   {
-    label: "777 Slots",
+    label: "Slots",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/777.svg",
     tab: "slots",
   },
@@ -38,21 +38,16 @@ const INPLAY_MENU_ITEMS: {
 interface BottomNavProps {
   activeTab: AppTab;
   onSelectTab: (tab: AppTab) => void;
-  onOpenAccount: () => void;
 }
 
-export default function BottomNav({
-  activeTab,
-  onSelectTab,
-  onOpenAccount,
-}: BottomNavProps) {
-  const [supportOpen, setSupportOpen] = useState(false);
+export default function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
   const [inPlayMenuOpen, setInPlayMenuOpen] = useState(false);
 
   const navItems: {
     id: string;
     label: string;
     icon: string;
+    isArch: boolean;
     isActive: boolean;
     onClick: () => void;
   }[] = [
@@ -60,6 +55,7 @@ export default function BottomNav({
       id: "exch",
       label: "Exch",
       icon: ASSETS.navIcons.exch,
+      isArch: true,
       isActive: activeTab === "exch",
       onClick: () => {
         setInPlayMenuOpen(false);
@@ -70,6 +66,7 @@ export default function BottomNav({
       id: "sports",
       label: "Sports",
       icon: ASSETS.navIcons.sports,
+      isArch: false,
       isActive: activeTab === "sports",
       onClick: () => {
         setInPlayMenuOpen(false);
@@ -80,6 +77,7 @@ export default function BottomNav({
       id: "home",
       label: "Home",
       icon: ASSETS.navIcons.home,
+      isArch: true,
       isActive:
         activeTab === "home" || activeTab === "casino" || activeTab === "slots",
       onClick: () => {
@@ -91,6 +89,7 @@ export default function BottomNav({
       id: "in-play",
       label: "In-Play",
       icon: ASSETS.navIcons.inPlay,
+      isArch: false,
       isActive: activeTab === "in-play" || inPlayMenuOpen,
       onClick: () => setInPlayMenuOpen((prev) => !prev),
     },
@@ -98,77 +97,81 @@ export default function BottomNav({
       id: "account",
       label: "Account",
       icon: ASSETS.navIcons.account,
+      isArch: true,
       isActive: false,
       onClick: () => {
         setInPlayMenuOpen(false);
-        onOpenAccount();
+        openWhatsApp();
       },
     },
   ];
 
   return (
     <>
-      {/* In-Play Quick Menu Popover */}
+      {/* White 5-Row In-Play Quick Menu (Exact match to live site) */}
       {inPlayMenuOpen && (
         <div
-          className="absolute inset-0 z-30 flex items-end justify-center bg-black/50 pb-[76px]"
+          className="absolute inset-0 z-30 flex items-end justify-center bg-black/55 pb-[80px]"
           onClick={() => setInPlayMenuOpen(false)}
         >
           <div
-            className="mx-3 w-full rounded-2xl border border-[#ffb80c]/40 bg-[#1e323f] p-4 text-white shadow-2xl"
+            className="mx-4 w-full overflow-hidden rounded-[12px] bg-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-2">
-              <span className="text-sm font-bold text-[#ffb80c]">
-                In-Play &amp; Quick Access
-              </span>
-              <button
-                type="button"
-                onClick={() => setInPlayMenuOpen(false)}
-                className="cursor-pointer p-1"
-                aria-label="Close In-Play menu"
-              >
-                <img
-                  src="https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/bk/close.svg"
-                  alt="Close"
-                  className="h-4 w-4"
-                />
-              </button>
-            </div>
-            <div className="grid grid-cols-5 gap-2">
+            <ul className="divide-y divide-neutral-200">
               {INPLAY_MENU_ITEMS.map((item) => (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => {
-                    setInPlayMenuOpen(false);
-                    onSelectTab(item.tab);
-                  }}
-                  className="flex cursor-pointer flex-col items-center gap-1.5 rounded-xl bg-[#274050] px-1 py-2.5 text-center transition-colors hover:bg-[#325266]"
-                >
-                  <img
-                    src={item.icon}
-                    alt={item.label}
-                    className="h-6 w-6 object-contain"
-                  />
-                  <span className="text-[11px] font-medium leading-tight text-white">
-                    {item.label}
-                  </span>
-                </button>
+                <li key={item.label}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setInPlayMenuOpen(false);
+                      onSelectTab(item.tab);
+                    }}
+                    className="flex w-full cursor-pointer items-center gap-5 px-6 py-4 text-left text-[16px] font-medium text-[#1e1e1e] transition-colors hover:bg-neutral-100"
+                  >
+                    <img
+                      src={item.icon}
+                      alt={item.label}
+                      className="h-7 w-7 shrink-0 object-contain"
+                    />
+                    <span>{item.label}</span>
+                  </button>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       )}
 
-      {/* Floating Support Chat Button with Santa Hat */}
-      <button
-        type="button"
-        onClick={() => setSupportOpen(true)}
-        aria-label="Customer Support Chat"
-        className="absolute bottom-[82px] right-4 z-50 flex h-[48px] w-[48px] cursor-pointer items-center justify-center rounded-full bg-[#137dc5] text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95"
+      {/* Floating Green WhatsApp CTA Button (hidden while In-Play menu is open) */}
+      {!inPlayMenuOpen && (
+        <div className="pointer-events-none absolute bottom-[84px] left-3 right-16 z-40 flex justify-start">
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="pointer-events-auto flex items-center gap-2.5 rounded-full bg-[#1fd159] px-5 py-2.5 text-[14px] font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] transition-transform hover:scale-[1.03] hover:bg-[#19ba4e] active:scale-95"
+          >
+            <svg
+              viewBox="0 0 32 32"
+              className="h-6 w-6 shrink-0 fill-white"
+              aria-hidden="true"
+            >
+              <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.84-1.747A13.28 13.28 0 0016.004 29.333C23.36 29.333 29.333 23.36 29.333 16S23.36 2.667 16.004 2.667zm7.76 18.88c-.32.907-1.853 1.733-2.573 1.84-.667.107-1.507.147-2.427-.147-.56-.173-1.28-.413-2.2-.813-3.867-1.667-6.387-5.56-6.587-5.813-.187-.253-1.573-2.093-1.573-3.987 0-1.893.987-2.827 1.347-3.213.347-.387.76-.48 1.013-.48.253 0 .507.013.733.027.24.013.547-.093.853.653.32.76 1.08 2.64 1.173 2.827.093.187.16.413.027.667-.12.253-.187.413-.373.627-.187.213-.387.48-.56.64-.187.187-.373.387-.16.76.213.373.947 1.56 2.027 2.52 1.4 1.24 2.573 1.627 2.947 1.813.373.187.587.16.8-.093.213-.253.92-1.067 1.16-1.44.24-.373.493-.307.827-.187.333.12 2.133 1.013 2.507 1.2.373.187.613.28.707.44.093.16.093.92-.227 1.827z" />
+            </svg>
+            <span>Get Playinexchange ID Now</span>
+          </a>
+        </div>
+      )}
+
+      {/* Floating Support Chat Button with Santa Hat -> WhatsApp */}
+      <a
+        href={WHATSAPP_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Customer Support WhatsApp"
+        className="absolute bottom-[60px] right-3.5 z-40 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#137dc5] text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95"
       >
-        {/* Santa Hat */}
         <svg
           viewBox="0 0 36 24"
           className="pointer-events-none absolute -right-2 -top-3 h-6 w-8 rotate-12"
@@ -180,105 +183,74 @@ export default function BottomNav({
         <svg viewBox="0 0 24 24" className="h-6 w-6 fill-white">
           <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-3 11H7v-2h10v2zm0-3H7V8h10v2z" />
         </svg>
-      </button>
+      </a>
 
-      {/* Bottom Curved Navigation Bar */}
+      {/* Bottom Curved Navigation Bar (Exact 3-Arch Christmas Theme) */}
       <nav className="sticky bottom-0 z-30 w-full shrink-0 bg-[#1e323f] shadow-[0_-4px_16px_rgba(0,0,0,0.35)]">
-        <ul className="grid h-[70px] grid-cols-5 items-end">
+        <ul className="relative grid h-[72px] grid-cols-5 items-end">
           {navItems.map((item) => {
-            const isHomeCenter = item.id === "home";
+            const isCloseMode = item.id === "in-play" && inPlayMenuOpen;
             return (
               <li key={item.id} className="relative h-full">
                 <button
                   type="button"
                   onClick={item.onClick}
-                  className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-0.5 pt-1 text-[13px] font-medium text-white transition-all ${
-                    item.isActive
-                      ? "rounded-t-[34px] shadow-[0_-3px_12px_rgba(0,0,0,0.35)]"
-                      : isHomeCenter
-                        ? "rounded-t-[34px]"
-                        : "bg-[#1e323f] hover:bg-[#253d4d]"
+                  className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-0.5 pb-1.5 pt-1 text-[13px] font-medium text-white transition-all hover:brightness-110 ${
+                    item.isArch
+                      ? "rounded-t-[38px]"
+                      : "rounded-b-[38px] bg-[#1e323f]"
                   }`}
                   style={
-                    item.isActive
+                    item.isArch
                       ? {
                           background:
-                            "linear-gradient(180deg, #ffffff 0%, #f5b700 22%, #1f4258 95%)",
+                            "linear-gradient(-180deg, rgb(50, 97, 127) 20%, rgb(31, 66, 88) 91%)",
                         }
-                      : isHomeCenter
-                        ? {
-                            background:
-                              "linear-gradient(-180deg, rgb(50, 97, 127) 20%, rgb(31, 66, 88) 91%)",
-                          }
-                        : undefined
+                      : undefined
                   }
                 >
-                  {item.isActive && (
-                    <span className="pointer-events-none absolute top-0 left-1/2 h-[6px] w-[72%] -translate-x-1/2 rounded-b-full bg-white/90" />
+                  {isCloseMode ? (
+                    <img
+                      src="https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/bk/close.svg"
+                      alt="Close"
+                      className="h-[22px] w-[22px] object-contain"
+                    />
+                  ) : (
+                    <>
+                      <img
+                        src={item.icon}
+                        alt={item.label}
+                        className="h-[25px] w-[25px] object-contain drop-shadow"
+                      />
+                      <span
+                        className={`leading-tight tracking-tight drop-shadow-sm ${
+                          item.isActive
+                            ? "font-bold text-[#ffb80c]"
+                            : "text-white"
+                        }`}
+                      >
+                        {item.label}
+                      </span>
+                    </>
                   )}
-                  <img
-                    src={item.icon}
-                    alt={item.label}
-                    className="h-[25px] w-[25px] object-contain drop-shadow"
-                  />
-                  <span className="leading-tight tracking-tight drop-shadow-sm">
-                    {item.label}
-                  </span>
                 </button>
               </li>
             );
           })}
+
+          {/* Subtle Bottom Snow & Pine Edge */}
+          <svg
+            viewBox="0 0 550 12"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute bottom-0 left-0 h-[7px] w-full opacity-85"
+          >
+            <path
+              d="M0,7 Q45,1 95,7 T195,5 T295,8 T400,4 T500,7 T550,5 L550,12 L0,12 Z"
+              fill="#e9f3ff"
+            />
+          </svg>
         </ul>
       </nav>
-
-      {/* Support Chat Quick Drawer */}
-      {supportOpen && (
-        <div
-          className="absolute inset-0 z-50 flex items-end justify-center bg-black/60 p-3"
-          onClick={() => setSupportOpen(false)}
-        >
-          <div
-            className="w-full rounded-2xl border border-[#ffb80c]/50 bg-[#1e323f] p-5 text-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-2.5">
-              <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
-                <h3 className="text-base font-bold">24/7 Live Support</h3>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSupportOpen(false)}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-sm hover:bg-white/20"
-              >
-                ✕
-              </button>
-            </div>
-            <p className="mb-4 text-xs leading-relaxed text-white/80">
-              Need help with deposits, withdrawals, or account access? Reach our
-              support desk anytime:
-            </p>
-            <div className="grid grid-cols-2 gap-2.5 text-xs font-semibold">
-              <a
-                href="https://wa.me/918369207685"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg bg-[#25D366] py-2.5 text-white"
-              >
-                WhatsApp Support
-              </a>
-              <a
-                href="https://t.me/playinexchangegame"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center justify-center gap-2 rounded-lg bg-[#229ED9] py-2.5 text-white"
-              >
-                Telegram Desk
-              </a>
-            </div>
-          </div>
-        </div>
-      )}
     </>
   );
 }

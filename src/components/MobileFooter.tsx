@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import {
   ASSETS,
   LEGAL_LINKS,
@@ -9,6 +9,8 @@ import {
 } from "@/data/siteData";
 
 export default function MobileFooter() {
+  const [legalTitle, setLegalTitle] = useState<string | null>(null);
+
   return (
     <footer className="w-full bg-[#223542] px-4 pb-6 pt-6 text-white">
       {/* Top Badges Row */}
@@ -42,7 +44,7 @@ export default function MobileFooter() {
         Join Now
       </h3>
 
-      {/* 5 Feature Icons (3 + 2 centered) */}
+      {/* 5 Feature Icons */}
       <div className="mt-4 flex flex-wrap justify-center gap-y-5">
         {ASSETS.joinFeatures.map((feat) => (
           <div
@@ -64,12 +66,14 @@ export default function MobileFooter() {
       {/* Legal Links */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-medium text-white/95">
         {LEGAL_LINKS.map((label) => (
-          <span
+          <button
             key={label}
+            type="button"
+            onClick={() => setLegalTitle(label)}
             className="cursor-pointer transition-colors hover:text-[#ffb80c]"
           >
             {label}
-          </span>
+          </button>
         ))}
       </div>
 
@@ -110,7 +114,37 @@ export default function MobileFooter() {
           ))}
         </div>
       </div>
+
+      {/* Mobile Legal Modal */}
+      {legalTitle && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
+          onClick={() => setLegalTitle(null)}
+        >
+          <div
+            className="w-full max-w-md rounded-xl border border-[#ffb80c]/40 bg-[#1c2833] p-5 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2.5 flex items-center justify-between border-b border-white/15 pb-2">
+              <h4 className="text-base font-bold text-[#ffb80c]">
+                {legalTitle}
+              </h4>
+              <button
+                type="button"
+                onClick={() => setLegalTitle(null)}
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-xs"
+              >
+                ✕
+              </button>
+            </div>
+            <p className="text-xs leading-relaxed text-white/85">
+              Official <strong>{legalTitle}</strong> information for
+              Playinexchange99. All users must be 18+ and follow platform rules
+              and verification guidelines.
+            </p>
+          </div>
+        </div>
+      )}
     </footer>
   );
 }
-

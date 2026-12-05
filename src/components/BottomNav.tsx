@@ -3,6 +3,38 @@
 import React, { useState } from "react";
 import { ASSETS, AppTab } from "@/data/siteData";
 
+const INPLAY_MENU_ITEMS: {
+  label: string;
+  icon: string;
+  tab: AppTab;
+}[] = [
+  {
+    label: "Exchange",
+    icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/exchange.svg",
+    tab: "exch",
+  },
+  {
+    label: "Sports",
+    icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/sports-inplay.svg",
+    tab: "in-play",
+  },
+  {
+    label: "Multi Market",
+    icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/multimarket.svg",
+    tab: "sports",
+  },
+  {
+    label: "Live Casino",
+    icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/live-casino.svg",
+    tab: "casino",
+  },
+  {
+    label: "777 Slots",
+    icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/777.svg",
+    tab: "slots",
+  },
+];
+
 interface BottomNavProps {
   activeTab: AppTab;
   onSelectTab: (tab: AppTab) => void;
@@ -15,6 +47,7 @@ export default function BottomNav({
   onOpenAccount,
 }: BottomNavProps) {
   const [supportOpen, setSupportOpen] = useState(false);
+  const [inPlayMenuOpen, setInPlayMenuOpen] = useState(false);
 
   const navItems: {
     id: string;
@@ -23,52 +56,117 @@ export default function BottomNav({
     isActive: boolean;
     onClick: () => void;
   }[] = [
-      {
-        id: "exch",
-        label: "Exch",
-        icon: ASSETS.navIcons.exch,
-        isActive: activeTab === "exch",
-        onClick: () => onSelectTab("exch"),
+    {
+      id: "exch",
+      label: "Exch",
+      icon: ASSETS.navIcons.exch,
+      isActive: activeTab === "exch",
+      onClick: () => {
+        setInPlayMenuOpen(false);
+        onSelectTab("exch");
       },
-      {
-        id: "sports",
-        label: "Sports",
-        icon: ASSETS.navIcons.sports,
-        isActive: activeTab === "sports",
-        onClick: () => onSelectTab("sports"),
+    },
+    {
+      id: "sports",
+      label: "Sports",
+      icon: ASSETS.navIcons.sports,
+      isActive: activeTab === "sports",
+      onClick: () => {
+        setInPlayMenuOpen(false);
+        onSelectTab("sports");
       },
-      {
-        id: "home",
-        label: "Home",
-        icon: ASSETS.navIcons.home,
-        isActive:
-          activeTab === "home" || activeTab === "casino" || activeTab === "slots",
-        onClick: () => onSelectTab("home"),
+    },
+    {
+      id: "home",
+      label: "Home",
+      icon: ASSETS.navIcons.home,
+      isActive:
+        activeTab === "home" || activeTab === "casino" || activeTab === "slots",
+      onClick: () => {
+        setInPlayMenuOpen(false);
+        onSelectTab("home");
       },
-      {
-        id: "in-play",
-        label: "In-Play",
-        icon: ASSETS.navIcons.inPlay,
-        isActive: activeTab === "in-play",
-        onClick: () => onSelectTab("in-play"),
+    },
+    {
+      id: "in-play",
+      label: "In-Play",
+      icon: ASSETS.navIcons.inPlay,
+      isActive: activeTab === "in-play" || inPlayMenuOpen,
+      onClick: () => setInPlayMenuOpen((prev) => !prev),
+    },
+    {
+      id: "account",
+      label: "Account",
+      icon: ASSETS.navIcons.account,
+      isActive: false,
+      onClick: () => {
+        setInPlayMenuOpen(false);
+        onOpenAccount();
       },
-      {
-        id: "account",
-        label: "Account",
-        icon: ASSETS.navIcons.account,
-        isActive: false,
-        onClick: onOpenAccount,
-      },
-    ];
+    },
+  ];
 
   return (
     <>
+      {/* In-Play Quick Menu Popover */}
+      {inPlayMenuOpen && (
+        <div
+          className="absolute inset-0 z-30 flex items-end justify-center bg-black/50 pb-[76px]"
+          onClick={() => setInPlayMenuOpen(false)}
+        >
+          <div
+            className="mx-3 w-full rounded-2xl border border-[#ffb80c]/40 bg-[#1e323f] p-4 text-white shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-2">
+              <span className="text-sm font-bold text-[#ffb80c]">
+                In-Play &amp; Quick Access
+              </span>
+              <button
+                type="button"
+                onClick={() => setInPlayMenuOpen(false)}
+                className="cursor-pointer p-1"
+                aria-label="Close In-Play menu"
+              >
+                <img
+                  src="https://d1gvwx1uptx1i3.cloudfront.net/pi/christmas_event/v1/footer/bk/close.svg"
+                  alt="Close"
+                  className="h-4 w-4"
+                />
+              </button>
+            </div>
+            <div className="grid grid-cols-5 gap-2">
+              {INPLAY_MENU_ITEMS.map((item) => (
+                <button
+                  key={item.label}
+                  type="button"
+                  onClick={() => {
+                    setInPlayMenuOpen(false);
+                    onSelectTab(item.tab);
+                  }}
+                  className="flex cursor-pointer flex-col items-center gap-1.5 rounded-xl bg-[#274050] px-1 py-2.5 text-center transition-colors hover:bg-[#325266]"
+                >
+                  <img
+                    src={item.icon}
+                    alt={item.label}
+                    className="h-6 w-6 object-contain"
+                  />
+                  <span className="text-[11px] font-medium leading-tight text-white">
+                    {item.label}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Floating Support Chat Button with Santa Hat */}
       <button
         type="button"
         onClick={() => setSupportOpen(true)}
         aria-label="Customer Support Chat"
-        className="absolute bottom-[82px] right-4 z-30 flex h-[48px] w-[48px] cursor-pointer items-center justify-center rounded-full bg-[#137dc5] text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95"
+        className="absolute bottom-[82px] right-4 z-50 flex h-[48px] w-[48px] cursor-pointer items-center justify-center rounded-full bg-[#137dc5] text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95"
       >
         {/* Santa Hat */}
         <svg
@@ -94,27 +192,27 @@ export default function BottomNav({
                 <button
                   type="button"
                   onClick={item.onClick}
-                  className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-0.5 pt-1 text-[13px] font-medium text-white transition-all ${item.isActive
-                    ? "rounded-t-[34px] shadow-[0_-3px_12px_rgba(0,0,0,0.35)]"
-                    : isHomeCenter
-                      ? "rounded-t-[34px]"
-                      : "bg-[#1e323f] hover:bg-[#253d4d]"
-                    }`}
+                  className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-0.5 pt-1 text-[13px] font-medium text-white transition-all ${
+                    item.isActive
+                      ? "rounded-t-[34px] shadow-[0_-3px_12px_rgba(0,0,0,0.35)]"
+                      : isHomeCenter
+                        ? "rounded-t-[34px]"
+                        : "bg-[#1e323f] hover:bg-[#253d4d]"
+                  }`}
                   style={
                     item.isActive
                       ? {
-                        background:
-                          "linear-gradient(180deg, #ffffff 0%, #f5b700 22%, #1f4258 95%)",
-                      }
+                          background:
+                            "linear-gradient(180deg, #ffffff 0%, #f5b700 22%, #1f4258 95%)",
+                        }
                       : isHomeCenter
                         ? {
-                          background:
-                            "linear-gradient(-180deg, rgb(50, 97, 127) 20%, rgb(31, 66, 88) 91%)",
-                        }
+                            background:
+                              "linear-gradient(-180deg, rgb(50, 97, 127) 20%, rgb(31, 66, 88) 91%)",
+                          }
                         : undefined
                   }
                 >
-                  {/* Snow cap on active tab */}
                   {item.isActive && (
                     <span className="pointer-events-none absolute top-0 left-1/2 h-[6px] w-[72%] -translate-x-1/2 rounded-b-full bg-white/90" />
                   )}
@@ -184,4 +282,3 @@ export default function BottomNav({
     </>
   );
 }
-

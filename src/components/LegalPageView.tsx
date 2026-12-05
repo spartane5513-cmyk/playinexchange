@@ -132,36 +132,36 @@ interface LegalPageViewProps {
   onBack: () => void;
 }
 
-export default function LegalPageView({ slug, onBack }: LegalPageViewProps) {
+export default function LegalPageView({ slug }: LegalPageViewProps) {
   const page = LEGAL_PAGE_CONTENT[slug];
 
   return (
-    <div className="min-h-full w-full bg-[#f0ece1] px-3.5 py-4">
-      <div className="mb-3 flex items-center justify-between rounded-lg bg-[#223542] px-3.5 py-2.5 text-white">
-        <button
-          type="button"
-          onClick={onBack}
-          className="cursor-pointer rounded bg-white/15 px-2.5 py-1 text-xs font-bold text-white hover:bg-white/25"
-        >
-          ← Back
-        </button>
-        <h2 className="text-[15px] font-bold text-[#ffb80c]">{page.title}</h2>
-        <span className="w-12" />
+    <div className="w-full bg-white">
+      {/* Dark Slate Section Title Bar (matches playinexchange99.com/policy) */}
+      <div className="bg-[#223542] py-2 text-center text-[15px] font-bold text-white">
+        {page.title}
       </div>
 
-      <div className="space-y-3 rounded-xl bg-white p-4 text-[#212529] shadow-sm">
-        {page.sections.map((sec) => (
-          <div key={sec.heading} className="border-b border-neutral-100 pb-3 last:border-none last:pb-0">
-            <h3 className="mb-1 text-[14px] font-bold text-[#223542]">
-              {sec.heading}
-            </h3>
-            <p className="text-[13px] leading-relaxed text-neutral-700">
-              {sec.body}
-            </p>
-          </div>
-        ))}
+      {/* Clean White Content Body */}
+      <div className="px-5 py-6 text-[#212529]">
+        <h2 className="mb-4 border-b border-neutral-200 pb-3 text-[24px] font-medium text-[#1e323f]">
+          Playinexchange {page.title}
+        </h2>
 
-        <div className="pt-2">
+        <div className="space-y-4">
+          {page.sections.map((sec) => (
+            <div key={sec.heading}>
+              <h3 className="mb-1 text-[15px] font-bold text-[#1e323f]">
+                {sec.heading}
+              </h3>
+              <p className="text-[14px] leading-relaxed text-neutral-700">
+                {sec.body}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-6 pt-2">
           <a
             href={WHATSAPP_URL}
             target="_blank"

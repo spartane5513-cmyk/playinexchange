@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ASSETS, AppTab, WHATSAPP_URL, openWhatsApp } from "@/data/siteData";
+import { ASSETS, AppTab, WHATSAPP_URL } from "@/data/siteData";
 
 const INPLAY_MENU_ITEMS: {
   label: string;
@@ -38,9 +38,14 @@ const INPLAY_MENU_ITEMS: {
 interface BottomNavProps {
   activeTab: AppTab;
   onSelectTab: (tab: AppTab) => void;
+  onOpenAccount: () => void;
 }
 
-export default function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
+export default function BottomNav({
+  activeTab,
+  onSelectTab,
+  onOpenAccount,
+}: BottomNavProps) {
   const [inPlayMenuOpen, setInPlayMenuOpen] = useState(false);
 
   const navItems: {
@@ -101,7 +106,7 @@ export default function BottomNav({ activeTab, onSelectTab }: BottomNavProps) {
       isActive: false,
       onClick: () => {
         setInPlayMenuOpen(false);
-        openWhatsApp();
+        onOpenAccount();
       },
     },
   ];

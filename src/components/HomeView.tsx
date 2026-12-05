@@ -26,7 +26,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
 
   return (
     <div className="w-full bg-[#f0ece1]">
-      {/* Promo Banner Carousel */}
+      {/* Promo Banner Carousel -> Internal Navigation */}
       <div className="relative w-full overflow-hidden bg-black">
         <div
           className="flex transition-transform duration-500 ease-out"
@@ -69,19 +69,59 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
             <path d="M8.59 16.59L10 18l6-6-6-6-1.41 1.41L13.17 12z" />
           </svg>
         </button>
+
+        {/* Christmas Sleigh, Gifts & Pine Trees Overlay */}
+        <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex items-end justify-between px-3">
+          {/* Gift Boxes Left */}
+          <svg viewBox="0 0 56 36" className="h-7 w-11 drop-shadow">
+            <rect x="4" y="14" width="22" height="18" rx="2" fill="#e11d48" />
+            <rect x="13" y="14" width="4" height="18" fill="#fbbf24" />
+            <rect x="4" y="21" width="22" height="4" fill="#fbbf24" />
+            <rect x="28" y="20" width="16" height="12" rx="1.5" fill="#dc2626" />
+            <rect x="34" y="20" width="3.5" height="12" fill="#fde047" />
+          </svg>
+          {/* Gliding Santa Sleigh */}
+          <div className="animate-sleigh mb-0.5 mr-6">
+            <svg viewBox="0 0 64 42" className="h-8 w-12 drop-shadow-md">
+              <circle cx="34" cy="14" r="6" fill="#fde68a" />
+              <path d="M27 11 Q34 2 41 11 Z" fill="#dc2626" />
+              <rect x="26" y="10" width="16" height="2.5" rx="1" fill="#fff" />
+              <path d="M26 20 Q34 28 42 20 L40 30 L28 30 Z" fill="#dc2626" />
+              <path
+                d="M12 24 Q20 34 46 32 L50 22 L16 22 Z"
+                fill="#ef4444"
+              />
+              <path
+                d="M10 35 Q28 38 52 34"
+                fill="none"
+                stroke="#92400e"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
+          {/* Snow-covered Pine Trees Right */}
+          <svg viewBox="0 0 64 42" className="h-8 w-12 drop-shadow">
+            <polygon points="24,6 10,34 38,34" fill="#15803d" />
+            <polygon points="24,6 17,18 31,18" fill="#ffffff" opacity="0.85" />
+            <polygon points="44,12 32,36 56,36" fill="#166534" />
+            <polygon points="44,12 38,22 50,22" fill="#ffffff" opacity="0.85" />
+          </svg>
+        </div>
       </div>
 
-      {/* 32 Game Cards Grid */}
+      {/* 32 Game Cards Grid -> Internal Navigation */}
       <div className="grid grid-cols-2 gap-2 px-2.5 py-2.5">
         {HOME_CARDS.map((card) => (
           <button
             key={card.id}
             type="button"
             onClick={() => onNavigate(card.targetTab, card.title)}
-            className={`candy-border group relative cursor-pointer overflow-hidden bg-[#1a1a1a] text-left transition-transform active:scale-[0.99] ${card.fullWidth
-              ? "col-span-2 aspect-[1080/414]"
-              : "col-span-1 aspect-[1080/840]"
-              }`}
+            className={`candy-border group relative cursor-pointer overflow-hidden bg-[#1a1a1a] text-left transition-transform active:scale-[0.99] ${
+              card.fullWidth
+                ? "col-span-2 aspect-[1080/414]"
+                : "col-span-1 aspect-[1080/840]"
+            }`}
           >
             <img
               src={card.img}
@@ -136,7 +176,7 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
               <span className="truncate pl-2.5 pr-1 text-[15px] font-bold text-white sm:text-[17px]">
                 {card.title}
               </span>
-              <span className="play-now-btn flex h-full shrink-0 items-center text-[13px] font-bold text-black sm:text-[14px]">
+              <span className="play-now-btn flex h-full shrink-0 items-center text-[13px] font-bold text-black transition-colors group-hover:bg-[#ffc838] sm:text-[14px]">
                 Play Now
               </span>
             </div>
@@ -146,4 +186,3 @@ export default function HomeView({ onNavigate }: HomeViewProps) {
     </div>
   );
 }
-

@@ -1,14 +1,24 @@
 "use client";
 
 import React, { useState } from "react";
-import { ASSETS, DESKTOP_SOCIALS, LEGAL_LINKS } from "@/data/siteData";
+import {
+  ASSETS,
+  DESKTOP_SOCIALS,
+  LEGAL_LINKS,
+  WHATSAPP_URL,
+} from "@/data/siteData";
+import {
+  LEGAL_PAGE_CONTENT,
+  LegalSlug,
+  labelToSlug,
+} from "./LegalPageView";
 
 interface DesktopShellProps {
   children: React.ReactNode;
 }
 
 export default function DesktopShell({ children }: DesktopShellProps) {
-  const [legalModal, setLegalModal] = useState<string | null>(null);
+  const [legalSlug, setLegalSlug] = useState<LegalSlug | null>(null);
 
   return (
     <div
@@ -180,7 +190,7 @@ export default function DesktopShell({ children }: DesktopShellProps) {
               {DESKTOP_SOCIALS.map((s) => (
                 <a
                   key={s.name}
-                  href={s.href}
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
                   title={s.name}
@@ -196,13 +206,13 @@ export default function DesktopShell({ children }: DesktopShellProps) {
             </div>
           </div>
 
-          {/* Legal Links */}
+          {/* Legal Links -> Internal Working Pages */}
           <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-1.5 text-[12.5px] font-medium text-white/95">
             {LEGAL_LINKS.map((label) => (
               <button
                 key={label}
                 type="button"
-                onClick={() => setLegalModal(label)}
+                onClick={() => setLegalSlug(labelToSlug(label))}
                 className="cursor-pointer transition-colors hover:text-[#ffb80c]"
               >
                 {label}
@@ -212,33 +222,40 @@ export default function DesktopShell({ children }: DesktopShellProps) {
         </div>
       </div>
 
-      {/* Legal Info Modal */}
-      {legalModal && (
+      {/* Internal Legal Page Viewer */}
+      {legalSlug && (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setLegalModal(null)}
+          onClick={() => setLegalSlug(null)}
         >
           <div
-            className="w-full max-w-lg rounded-xl border border-[#ffb80c]/40 bg-[#1c2833] p-6 text-white shadow-2xl"
+            className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[#ffb80c]/40 bg-[#1c2833] p-6 text-white shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="mb-3 flex items-center justify-between border-b border-white/15 pb-3">
-              <h3 className="text-lg font-bold text-[#ffb80c]">{legalModal}</h3>
+            <div className="mb-4 flex items-center justify-between border-b border-white/15 pb-3">
+              <h3 className="text-lg font-bold text-[#ffb80c]">
+                {LEGAL_PAGE_CONTENT[legalSlug].title}
+              </h3>
               <button
                 type="button"
-                onClick={() => setLegalModal(null)}
+                onClick={() => setLegalSlug(null)}
                 className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-sm hover:bg-white/20"
               >
                 ✕
               </button>
             </div>
-            <p className="text-sm leading-relaxed text-white/85">
-              This is the official <strong>{legalModal}</strong> overview for
-              Playinexchange99. All platform activities, account verification,
-              and live event markets are governed by our standard service
-              guidelines and 18+ responsible entertainment policies. For
-              assistance, contact our 24/7 customer support team.
-            </p>
+            <div className="space-y-4">
+              {LEGAL_PAGE_CONTENT[legalSlug].sections.map((sec) => (
+                <div key={sec.heading}>
+                  <h4 className="mb-1 text-sm font-bold text-white">
+                    {sec.heading}
+                  </h4>
+                  <p className="text-xs leading-relaxed text-white/85">
+                    {sec.body}
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       )}

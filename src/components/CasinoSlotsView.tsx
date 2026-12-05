@@ -1,18 +1,16 @@
 "use client";
 
 import React from "react";
-import { HOME_CARDS } from "@/data/siteData";
+import { HOME_CARDS, openWhatsApp } from "@/data/siteData";
 
 interface CasinoSlotsViewProps {
   mode: "casino" | "slots";
   highlightTitle?: string;
-  onOpenLogin: () => void;
 }
 
 export default function CasinoSlotsView({
   mode,
   highlightTitle,
-  onOpenLogin,
 }: CasinoSlotsViewProps) {
   const cards = HOME_CARDS.filter((c) => c.targetTab === mode);
 
@@ -33,7 +31,7 @@ export default function CasinoSlotsView({
           <button
             key={card.id}
             type="button"
-            onClick={onOpenLogin}
+            onClick={openWhatsApp}
             className="candy-border group relative aspect-[1080/840] cursor-pointer overflow-hidden bg-[#1a1a1a] text-left"
           >
             <img
@@ -55,4 +53,3 @@ export default function CasinoSlotsView({
     </div>
   );
 }
-

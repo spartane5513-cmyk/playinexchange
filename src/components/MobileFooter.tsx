@@ -1,18 +1,23 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import {
   ASSETS,
   LEGAL_LINKS,
   MOBILE_SOCIALS,
   PAYMENT_ICONS,
+  WHATSAPP_URL,
+  openWhatsApp,
 } from "@/data/siteData";
+import { LegalSlug, labelToSlug } from "./LegalPageView";
 
-export default function MobileFooter() {
-  const [legalTitle, setLegalTitle] = useState<string | null>(null);
+interface MobileFooterProps {
+  onOpenLegal: (slug: LegalSlug) => void;
+}
 
+export default function MobileFooter({ onOpenLegal }: MobileFooterProps) {
   return (
-    <footer className="w-full bg-[#223542] px-4 pb-6 pt-6 text-white">
+    <footer className="w-full bg-[#223542] px-4 pb-20 pt-6 text-white">
       {/* Top Badges Row */}
       <div className="flex items-center justify-around gap-3">
         <img
@@ -26,7 +31,7 @@ export default function MobileFooter() {
           className="h-[48px] w-[48px] object-contain"
         />
         <a
-          href="https://wa.me/918369207685"
+          href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           className="transition-transform hover:scale-105"
@@ -44,12 +49,14 @@ export default function MobileFooter() {
         Join Now
       </h3>
 
-      {/* 5 Feature Icons */}
+      {/* 5 Feature Icons -> WhatsApp */}
       <div className="mt-4 flex flex-wrap justify-center gap-y-5">
         {ASSETS.joinFeatures.map((feat) => (
-          <div
+          <button
             key={feat.label}
-            className="flex w-1/3 flex-col items-center px-1.5 text-center"
+            type="button"
+            onClick={openWhatsApp}
+            className="flex w-1/3 cursor-pointer flex-col items-center px-1.5 text-center"
           >
             <img
               src={feat.icon}
@@ -59,17 +66,17 @@ export default function MobileFooter() {
             <span className="text-[11px] leading-[1.3] text-white/85">
               {feat.label}
             </span>
-          </div>
+          </button>
         ))}
       </div>
 
-      {/* Legal Links */}
+      {/* Legal Links -> Internal Working Pages */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-medium text-white/95">
         {LEGAL_LINKS.map((label) => (
           <button
             key={label}
             type="button"
-            onClick={() => setLegalTitle(label)}
+            onClick={() => onOpenLegal(labelToSlug(label))}
             className="cursor-pointer transition-colors hover:text-[#ffb80c]"
           >
             {label}
@@ -77,12 +84,12 @@ export default function MobileFooter() {
         ))}
       </div>
 
-      {/* Social Icons */}
+      {/* Social Icons -> WhatsApp */}
       <div className="mt-5 flex items-center justify-center gap-4">
         {MOBILE_SOCIALS.map((s) => (
           <a
             key={s.name}
-            href={s.href}
+            href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
             title={s.name}
@@ -103,7 +110,8 @@ export default function MobileFooter() {
           {[...PAYMENT_ICONS, ...PAYMENT_ICONS].map((src, i) => (
             <div
               key={i}
-              className="flex h-[46px] w-[86px] shrink-0 items-center justify-center rounded-[4px] border border-white/12 bg-[#1c2c37] px-2"
+              onClick={openWhatsApp}
+              className="flex h-[46px] w-[86px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] border border-white/12 bg-[#1c2c37] px-2"
             >
               <img
                 src={src}
@@ -114,37 +122,6 @@ export default function MobileFooter() {
           ))}
         </div>
       </div>
-
-      {/* Mobile Legal Modal */}
-      {legalTitle && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4"
-          onClick={() => setLegalTitle(null)}
-        >
-          <div
-            className="w-full max-w-md rounded-xl border border-[#ffb80c]/40 bg-[#1c2833] p-5 text-white shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-2.5 flex items-center justify-between border-b border-white/15 pb-2">
-              <h4 className="text-base font-bold text-[#ffb80c]">
-                {legalTitle}
-              </h4>
-              <button
-                type="button"
-                onClick={() => setLegalTitle(null)}
-                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-white/10 text-xs"
-              >
-                ✕
-              </button>
-            </div>
-            <p className="text-xs leading-relaxed text-white/85">
-              Official <strong>{legalTitle}</strong> information for
-              Playinexchange99. All users must be 18+ and follow platform rules
-              and verification guidelines.
-            </p>
-          </div>
-        </div>
-      )}
     </footer>
   );
 }

@@ -20,11 +20,15 @@ export default function MobileFooter() {
         <img
           src={ASSETS.logo}
           alt="Playinexchange Official Logo"
+          width={112}
+          height={54}
           className="h-[54px] w-auto object-contain"
         />
         <img
           src={ASSETS.legalBadge}
           alt="100% Legal"
+          width={48}
+          height={48}
           className="h-[48px] w-[48px] object-contain"
         />
         <a
@@ -36,15 +40,17 @@ export default function MobileFooter() {
           <img
             src={ASSETS.supportBadge}
             alt="24/7 Support"
+            width={96}
+            height={40}
             className="h-[40px] w-auto object-contain"
           />
         </a>
       </div>
 
       {/* Join Now Title */}
-      <h3 className="mt-5 text-center text-[15px] font-medium text-white/90">
+      <h2 className="mt-5 text-center text-[15px] font-medium text-white/90">
         Join Now
-      </h3>
+      </h2>
 
       {/* 5 Feature Icons -> WhatsApp */}
       <div className="mt-4 flex flex-wrap justify-center gap-y-5">
@@ -57,7 +63,9 @@ export default function MobileFooter() {
           >
             <img
               src={feat.icon}
-              alt={feat.label}
+              alt=""
+              width={30}
+              height={30}
               className="mb-2 h-[30px] w-[30px] object-contain"
             />
             <span className="text-[11px] leading-[1.3] text-white/85">

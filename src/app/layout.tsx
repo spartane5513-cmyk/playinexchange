@@ -17,8 +17,6 @@ const jakarta = Plus_Jakarta_Sans({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: "#0088FF",
 };
 
@@ -58,6 +56,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${rubik.variable} ${jakarta.variable} h-full`}>
+      <head>
+        <link
+          rel="preconnect"
+          href="https://d1gvwx1uptx1i3.cloudfront.net"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preconnect"
+          href="https://d2g8jl9s27zu.cloudfront.net"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://s3.ap-south-1.amazonaws.com" />
+      </head>
       <body className="min-h-full antialiased selection:bg-[#ffb80c] selection:text-black">
         <h1 className="sr-only">
           Playinexchange99 – Your Trusted Platform for Sports &amp; Digital

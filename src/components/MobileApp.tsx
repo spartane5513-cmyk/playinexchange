@@ -41,7 +41,7 @@ export default function MobileApp({ legalSlug }: MobileAppProps) {
         onOpenLogin={() => setAuthModal("login")}
       />
 
-      <div
+      <main
         ref={scrollRef}
         className="mobile-scroll flex-1 overflow-y-auto overflow-x-hidden"
       >
@@ -67,7 +67,7 @@ export default function MobileApp({ legalSlug }: MobileAppProps) {
         )}
 
         <MobileFooter />
-      </div>
+      </main>
 
       <BottomNav
         activeTab={activeTab}

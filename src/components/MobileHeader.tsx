@@ -4,14 +4,20 @@ import React from "react";
 import { ASSETS, AppTab } from "@/data/siteData";
 
 interface MobileHeaderProps {
+  user: string | null;
+  balance: number;
   onOpenSignUp: () => void;
   onOpenLogin: () => void;
+  onOpenAccount: () => void;
   onNavigate: (tab: AppTab) => void;
 }
 
 export default function MobileHeader({
+  user,
+  balance,
   onOpenSignUp,
   onOpenLogin,
+  onOpenAccount,
   onNavigate,
 }: MobileHeaderProps) {
   return (
@@ -24,7 +30,6 @@ export default function MobileHeader({
             "linear-gradient(-180deg, rgb(65, 65, 65) 0%, rgb(0, 0, 0) 100%)",
         }}
       >
-        {/* Subtle snowflakes */}
         <div className="pointer-events-none absolute inset-0 opacity-30">
           <span className="absolute left-[22%] top-2 text-[10px] text-white">
             ❄
@@ -50,33 +55,55 @@ export default function MobileHeader({
           />
         </button>
 
-        {/* Sign Up & Login SVG Buttons */}
-        <div className="relative z-10 flex items-center gap-2">
-          <button
-            type="button"
-            onClick={onOpenSignUp}
-            className="cursor-pointer transition-transform active:scale-95"
-            aria-label="Sign Up"
-          >
-            <img
-              src={ASSETS.signUpBtn}
-              alt="Sign Up"
-              className="h-[46px] w-auto object-contain"
-            />
-          </button>
-          <button
-            type="button"
-            onClick={onOpenLogin}
-            className="cursor-pointer transition-transform active:scale-95"
-            aria-label="Login"
-          >
-            <img
-              src={ASSETS.loginBtn}
-              alt="Login"
-              className="h-[46px] w-auto object-contain"
-            />
-          </button>
-        </div>
+        {/* Auth Buttons OR Logged-in Balance */}
+        {!user ? (
+          <div className="relative z-10 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenSignUp}
+              className="cursor-pointer transition-transform active:scale-95"
+              aria-label="Sign Up"
+            >
+              <img
+                src={ASSETS.signUpBtn}
+                alt="Sign Up"
+                className="h-[46px] w-auto object-contain"
+              />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenLogin}
+              className="cursor-pointer transition-transform active:scale-95"
+              aria-label="Login"
+            >
+              <img
+                src={ASSETS.loginBtn}
+                alt="Login"
+                className="h-[46px] w-auto object-contain"
+              />
+            </button>
+          </div>
+        ) : (
+          <div className="relative z-10 flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenAccount}
+              className="flex cursor-pointer items-center gap-2 rounded-lg border border-[#ffb80c]/60 bg-black/75 px-3 py-1.5 text-left text-white"
+            >
+              <div>
+                <div className="text-[10px] font-medium text-[#ffb80c]">
+                  {user}
+                </div>
+                <div className="text-[13px] font-bold">
+                  ₹ {balance.toLocaleString("en-IN")}
+                </div>
+              </div>
+              <span className="rounded bg-[#ffb80c] px-2 py-0.5 text-[11px] font-bold text-black">
+                Wallet
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Bottom Snow Drift Overlay */}
         <svg
@@ -136,4 +163,3 @@ export default function MobileHeader({
     </div>
   );
 }
-

@@ -1,17 +1,21 @@
 "use client";
 
 import React, { useState } from "react";
-import { EXCHANGE_MATCHES, SPORTS_BANNERS, AppTab } from "@/data/siteData";
+import { EXCHANGE_MATCHES, SPORTS_BANNERS, AppTab, MatchItem } from "@/data/siteData";
 
 interface SportsExchViewProps {
   mode: "exch" | "sports" | "in-play";
+  user: string | null;
   onOpenLogin: () => void;
+  onPlaceBet: (amount: number) => void;
   onNavigate: (tab: AppTab) => void;
 }
 
 export default function SportsExchView({
   mode,
+  user,
   onOpenLogin,
+  onPlaceBet,
   onNavigate,
 }: SportsExchViewProps) {
   const [bannerIdx, setBannerIdx] = useState(0);
@@ -23,6 +27,11 @@ export default function SportsExchView({
   >("all");
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [selectedMatch, setSelectedMatch] = useState<MatchItem | null>(null);
+  const [betSide, setBetSide] = useState<"back" | "lay">("back");
+  const [betOdds, setBetOdds] = useState<string>("1.80");
+  const [stake, setStake] = useState<number>(500);
+  const [betToast, setBetToast] = useState<string | null>(null);
 
   const filteredMatches = EXCHANGE_MATCHES.filter((m) => {
     if (mode === "in-play" && !m.isLive) return false;
@@ -41,19 +50,44 @@ export default function SportsExchView({
     label: string;
     banner?: string;
   }[] = [
-      {
-        key: "cricket",
-        label: "Cricket",
-        banner:
-          "https://s3.ap-south-1.amazonaws.com/tokyo.assets/sporticon/4.png?v=051226",
-      },
-      { key: "soccer", label: "Football" },
-      { key: "tennis", label: "Tennis" },
-      { key: "horse", label: "Horse Racing" },
-    ];
+    {
+      key: "cricket",
+      label: "Cricket",
+      banner:
+        "https://s3.ap-south-1.amazonaws.com/tokyo.assets/sporticon/4.png?v=051226",
+    },
+    { key: "soccer", label: "Football" },
+    { key: "tennis", label: "Tennis" },
+    { key: "horse", label: "Horse Racing" },
+  ];
+
+  const openBetslip = (match: MatchItem, side: "back" | "lay", odds: string) => {
+    setSelectedMatch(match);
+    setBetSide(side);
+    setBetOdds(odds);
+  };
+
+  const handleConfirmBet = () => {
+    if (!user) {
+      onOpenLogin();
+      return;
+    }
+    onPlaceBet(stake);
+    setBetToast(
+      `Bet placed: ${betSide.toUpperCase()} @ ${betOdds} for ₹${stake}`
+    );
+    setSelectedMatch(null);
+    setTimeout(() => setBetToast(null), 3000);
+  };
 
   return (
     <div className="w-full bg-[#f0ece1] pb-4">
+      {betToast && (
+        <div className="mx-2.5 mt-2 rounded-lg bg-[#0f9d58] px-3 py-2 text-center text-xs font-bold text-white shadow">
+          {betToast}
+        </div>
+      )}
+
       {/* Sports Banner Carousel */}
       <div className="relative w-full overflow-hidden bg-black">
         <img
@@ -111,8 +145,9 @@ export default function SportsExchView({
               ((•)) 6
             </span>
             <div
-              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#a84d18] to-[#5e2908] text-lg text-white ${sportFilter === "cricket" ? "ring-2 ring-[#ffb80c]" : ""
-                }`}
+              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#a84d18] to-[#5e2908] text-lg text-white ${
+                sportFilter === "cricket" ? "ring-2 ring-[#ffb80c]" : ""
+              }`}
             >
               🏏
             </div>
@@ -130,8 +165,9 @@ export default function SportsExchView({
               ((•)) 6
             </span>
             <div
-              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#d1b448] to-[#6e5e1e] text-lg text-white ${sportFilter === "soccer" ? "ring-2 ring-[#ffb80c]" : ""
-                }`}
+              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#d1b448] to-[#6e5e1e] text-lg text-white ${
+                sportFilter === "soccer" ? "ring-2 ring-[#ffb80c]" : ""
+              }`}
             >
               ⚽
             </div>
@@ -146,8 +182,9 @@ export default function SportsExchView({
             className="flex shrink-0 cursor-pointer flex-col items-center gap-1"
           >
             <div
-              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#499e2d] to-[#235412] text-lg text-white ${sportFilter === "tennis" ? "ring-2 ring-[#ffb80c]" : ""
-                }`}
+              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#499e2d] to-[#235412] text-lg text-white ${
+                sportFilter === "tennis" ? "ring-2 ring-[#ffb80c]" : ""
+              }`}
             >
               🎾
             </div>
@@ -162,8 +199,9 @@ export default function SportsExchView({
             className="flex shrink-0 cursor-pointer flex-col items-center gap-1"
           >
             <div
-              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#36657d] to-[#1b3542] text-lg text-white ${sportFilter === "horse" ? "ring-2 ring-[#ffb80c]" : ""
-                }`}
+              className={`flex h-[38px] w-[62px] items-center justify-center rounded-[12px] bg-gradient-to-b from-[#36657d] to-[#1b3542] text-lg text-white ${
+                sportFilter === "horse" ? "ring-2 ring-[#ffb80c]" : ""
+              }`}
             >
               🐎
             </div>
@@ -203,20 +241,22 @@ export default function SportsExchView({
           <button
             type="button"
             onClick={() => setSubMode("exchange")}
-            className={`cursor-pointer rounded-full py-2 text-[15px] font-bold transition-colors ${subMode === "exchange"
+            className={`cursor-pointer rounded-full py-2 text-[15px] font-bold transition-colors ${
+              subMode === "exchange"
                 ? "bg-[#ffb80c] text-black"
                 : "text-white hover:text-[#ffb80c]"
-              }`}
+            }`}
           >
             Exchange
           </button>
           <button
             type="button"
             onClick={() => setSubMode("sportsbook")}
-            className={`cursor-pointer rounded-full py-2 text-[15px] font-bold transition-colors ${subMode === "sportsbook"
+            className={`cursor-pointer rounded-full py-2 text-[15px] font-bold transition-colors ${
+              subMode === "sportsbook"
                 ? "bg-[#ffb80c] text-black"
                 : "text-white hover:text-[#ffb80c]"
-              }`}
+            }`}
           >
             Sportsbook
           </button>
@@ -250,10 +290,13 @@ export default function SportsExchView({
               {list.map((m) => (
                 <div
                   key={m.id}
-                  onClick={onOpenLogin}
-                  className="flex cursor-pointer items-center justify-between px-3 py-2.5 transition-colors hover:bg-neutral-50"
+                  className="flex items-center justify-between px-3 py-2.5 transition-colors hover:bg-neutral-50"
                 >
-                  <div className="min-w-0 flex-1 pr-2">
+                  <button
+                    type="button"
+                    onClick={() => openBetslip(m, "back", m.back1)}
+                    className="min-w-0 flex-1 cursor-pointer pr-2 text-left"
+                  >
                     <div className="mb-1 flex items-center gap-1.5">
                       {m.hasFancy && (
                         <span className="rounded bg-[#0f9d58] px-1.5 py-0.2 text-[10px] font-bold italic text-white">
@@ -272,19 +315,31 @@ export default function SportsExchView({
                     <div className="truncate text-[14px] font-semibold text-[#2789ce]">
                       {m.title}
                     </div>
-                  </div>
+                  </button>
 
-                  {/* Quick Back / Lay Odds */}
+                  {/* Interactive Back / Lay Odds */}
                   <div className="flex shrink-0 items-center gap-1">
-                    <span className="w-[46px] rounded bg-[#72bbef] py-1 text-center text-[11px] font-bold text-black">
+                    <button
+                      type="button"
+                      onClick={() => openBetslip(m, "back", m.back1)}
+                      className="w-[46px] cursor-pointer rounded bg-[#72bbef] py-1 text-center text-[11px] font-bold text-black hover:brightness-95"
+                    >
                       {m.back1}
-                    </span>
-                    <span className="w-[46px] rounded bg-[#faa9ba] py-1 text-center text-[11px] font-bold text-black">
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openBetslip(m, "lay", m.lay1)}
+                      className="w-[46px] cursor-pointer rounded bg-[#faa9ba] py-1 text-center text-[11px] font-bold text-black hover:brightness-95"
+                    >
                       {m.lay1}
-                    </span>
-                    <span className="ml-1 flex h-6 w-6 items-center justify-center rounded-full bg-[#2c3e50] text-xs font-bold text-white">
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openBetslip(m, "back", m.back1)}
+                      className="ml-1 flex h-6 w-6 cursor-pointer items-center justify-center rounded-full bg-[#2c3e50] text-xs font-bold text-white"
+                    >
                       ›
-                    </span>
+                    </button>
                   </div>
                 </div>
               ))}
@@ -292,7 +347,79 @@ export default function SportsExchView({
           </div>
         );
       })}
+
+      {/* Interactive Betslip Drawer */}
+      {selectedMatch && (
+        <div
+          className="absolute inset-0 z-40 flex items-end justify-center bg-black/55 p-3"
+          onClick={() => setSelectedMatch(null)}
+        >
+          <div
+            className="w-full rounded-2xl border border-black/15 bg-white p-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="mb-2 flex items-center justify-between border-b pb-2">
+              <div>
+                <div className="text-xs font-bold uppercase text-neutral-500">
+                  {betSide === "back" ? "Back (For)" : "Lay (Against)"}
+                </div>
+                <div className="text-sm font-bold text-[#223542]">
+                  {selectedMatch.title}
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedMatch(null)}
+                className="flex h-7 w-7 cursor-pointer items-center justify-center rounded-full bg-neutral-200 text-xs font-bold"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="mb-3 grid grid-cols-2 gap-2 text-xs">
+              <div
+                className={`rounded-lg p-2 ${
+                  betSide === "back" ? "bg-[#72bbef]/40" : "bg-[#faa9ba]/40"
+                }`}
+              >
+                <div className="text-neutral-600">Odds</div>
+                <div className="text-base font-bold text-black">{betOdds}</div>
+              </div>
+              <div className="rounded-lg bg-neutral-100 p-2">
+                <div className="text-neutral-600">Est. Return</div>
+                <div className="text-base font-bold text-[#0f9d58]">
+                  ₹ {Math.round(stake * parseFloat(betOdds))}
+                </div>
+              </div>
+            </div>
+
+            <div className="mb-3 flex flex-wrap gap-1.5">
+              {[100, 500, 1000, 5000, 10000].map((val) => (
+                <button
+                  key={val}
+                  type="button"
+                  onClick={() => setStake(val)}
+                  className={`cursor-pointer rounded px-2.5 py-1 text-xs font-bold ${
+                    stake === val
+                      ? "bg-[#ffb80c] text-black"
+                      : "bg-[#1e323f] text-white"
+                  }`}
+                >
+                  +₹{val}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={handleConfirmBet}
+              className="w-full cursor-pointer rounded-lg bg-[#ffb80c] py-2.5 text-sm font-bold text-black shadow hover:brightness-95"
+            >
+              {user ? `Place Bet (₹${stake})` : "Login to Place Bet"}
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
-

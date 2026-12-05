@@ -12,7 +12,7 @@ export default function DesktopShell({ children }: DesktopShellProps) {
 
   return (
     <div
-      className="relative min-h-screen w-full bg-cover bg-center bg-no-repeat md:h-screen md:overflow-hidden"
+      className="relative min-h-[100dvh] w-full bg-cover bg-center bg-no-repeat md:h-[100dvh] md:overflow-hidden"
       style={{
         backgroundImage: `url("${ASSETS.desktopBanner}")`,
       }}
@@ -20,26 +20,29 @@ export default function DesktopShell({ children }: DesktopShellProps) {
       {/* Subtle warm vignette over desktop background */}
       <div className="pointer-events-none fixed inset-0 hidden bg-black/15 md:block" />
 
-      <div className="relative z-10 flex h-full w-full flex-col md:flex-row md:items-center md:gap-6 md:p-5">
-        {/* Left: Embedded 550px Mobile App Frame on Desktop, Fullscreen on Mobile */}
-        <div className="relative h-screen w-full shrink-0 overflow-hidden bg-[#f0ece1] md:h-[calc(100vh-40px)] md:w-[460px] lg:w-[550px] md:rounded-[16px] md:border md:border-white/70 md:shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
+      <div className="relative z-10 flex h-full w-full flex-col md:flex-row md:items-center md:gap-5 md:p-5">
+        {/* Left: Embedded Mobile App Frame on Desktop/Tablet, Fullscreen on Mobile */}
+        <div className="relative h-[100dvh] w-full shrink-0 overflow-hidden bg-[#f0ece1] md:h-[calc(100dvh-40px)] md:w-[400px] lg:w-[480px] xl:w-[550px] md:rounded-[16px] md:border md:border-white/70 md:shadow-[0_20px_60px_rgba(0,0,0,0.65)]">
           {children}
         </div>
 
-        {/* Right: Brand Logo + Info Card + Socials + Legal Links (Desktop Only) */}
-        <div className="hidden flex-1 flex-col items-center justify-center px-6 py-4 md:flex">
+        {/* Right: Brand Logo + Info Card + Socials + Legal Links (Tablet/Desktop Only) */}
+        <div className="hidden min-w-0 flex-1 flex-col items-center justify-center px-4 py-4 md:flex lg:px-6">
           <div className="mb-4 flex justify-center">
             <img
               src={ASSETS.logo}
               alt="Playinexchange Official Logo"
-              className="h-[119px] w-[247px] object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.75)]"
+              className="h-[100px] w-auto object-contain drop-shadow-[0_4px_16px_rgba(0,0,0,0.75)] xl:h-[119px]"
             />
           </div>
 
-          <div className="slim-scroll max-h-[380px] w-full max-w-[740px] overflow-y-auto rounded-[12px] bg-black/68 px-7 py-6 text-white shadow-2xl backdrop-blur-[2px]">
-            <h1 className="mb-3 text-[24px] font-bold leading-snug text-white">
+          <div
+            className="no-scrollbar max-h-[375px] w-full max-w-[740px] overflow-y-auto rounded-[12px] bg-black/62 px-7 py-6 text-white shadow-2xl backdrop-blur-[2px] xl:px-8"
+            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+          >
+            <h2 className="mb-3 text-[22px] font-bold leading-snug text-white xl:text-[23px]">
               Playinexchange: Live Events, Features, and Account Access
-            </h1>
+            </h2>
             <div className="space-y-3 text-[13.5px] leading-[1.6] text-white/90">
               <p>
                 Playinexchange brings digital entertainment and live event
@@ -64,9 +67,10 @@ export default function DesktopShell({ children }: DesktopShellProps) {
                 computers is possible. It makes the platform ideal for different
                 routines.
               </p>
-              <h2 className="pt-2 text-[18px] font-bold text-white">
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
                 What Is Playinexchange?
-              </h2>
+              </h3>
               <p>
                 Playinexchange is a digital entertainment service with
                 interactive options and event options. The platform brings
@@ -74,23 +78,95 @@ export default function DesktopShell({ children }: DesktopShellProps) {
                 get access to different activity formats, live event details,
                 score information, and support services.
               </p>
-              <h2 className="pt-2 text-[18px] font-bold text-white">
-                Main Features of Playinexchange
-              </h2>
               <p>
-                The website uses a clean page structure. Menus help visitors
-                move between the main sections without extra steps. The platform
-                includes card based options, table formats, quick activities,
-                live hosted sections, and digital leagues alongside real-time
-                cricket, football, and tennis score updates.
+                The platform also focuses on simple navigation. Menus use clear
+                labels, while important sections remain easy to locate. For
+                regular access, Playinexchange online services provide a central
+                location for account management and available activities.
               </p>
-              <h2 className="pt-2 text-[18px] font-bold text-white">
-                Playinexchange Customer Support and Assistance
-              </h2>
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
+                How Does the Playinexchange Platform Work?
+              </h3>
               <p>
-                Customer support gives visitors a direct route for help 24/7 via
-                phone support, WhatsApp, and email channels. Never share your
-                private password or OTP codes with anyone.
+                The Playinexchange platform uses a straightforward account based
+                system. New members first complete the registration process.
+                Existing members then use the login page to reach the main
+                dashboard. After login, the available sections appear through the
+                main navigation.
+              </p>
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
+                Main Features of Playinexchange
+              </h3>
+              <p>
+                <strong>Simple Interface:</strong> The website uses a clean page
+                structure. Menus help visitors move between the main sections
+                without extra steps.
+              </p>
+              <p>
+                <strong>Different Activity Formats:</strong> The platform
+                includes card based options, table formats, quick activities,
+                live hosted sections, and digital leagues.
+              </p>
+              <p>
+                <strong>Live Event Information:</strong> Selected events provide
+                real time details and score updates across cricket, football,
+                tennis, and other event categories.
+              </p>
+              <p>
+                <strong>Support Services:</strong> Phone support, WhatsApp, and
+                email support give visitors a direct route for help with common
+                technical and account concerns.
+              </p>
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
+                How Can You Access Playinexchange on Different Devices?
+              </h3>
+              <p>
+                Smartphones offer a compact layout for users who prefer mobile
+                access. Tablets provide a larger touch screen, while laptops and
+                desktops give more room for dashboards and live information.
+                Responsive design keeps menus and buttons usable across common
+                devices.
+              </p>
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
+                How to Create a Playinexchange Account
+              </h3>
+              <p>
+                Open the Playinexchange website, select the registration option,
+                enter the requested details, create a secure password, complete
+                any required verification, confirm the registration, and return
+                to the login page.
+              </p>
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
+                Playinexchange Login Process
+              </h3>
+              <p>
+                Visitors can log in using their registered account identifier
+                and password, or via OTP login using a temporary verification
+                code. Login details and OTP codes should always remain private.
+              </p>
+
+              <h3 className="pt-3 text-[18px] font-bold text-white">
+                Frequently Asked Questions About Playinexchange
+              </h3>
+              <p>
+                <strong>Does Playinexchange support mobile devices?</strong>{" "}
+                Yes. Responsive design for smartphone and tablet users is used on
+                the website. Desktop access is also supported.
+              </p>
+              <p>
+                <strong>Does Playinexchange provide match score updates?</strong>{" "}
+                Yes. The service provides live information and score details for
+                selected events.
+              </p>
+              <p>
+                <strong>Does it provide customer support?</strong> Yes. Customer
+                support is available through phone, WhatsApp, and email
+                channels.
               </p>
             </div>
           </div>
@@ -169,4 +245,3 @@ export default function DesktopShell({ children }: DesktopShellProps) {
     </div>
   );
 }
-

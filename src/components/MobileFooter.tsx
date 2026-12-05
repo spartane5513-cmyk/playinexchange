@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import {
   ASSETS,
   LEGAL_LINKS,
@@ -9,13 +10,9 @@ import {
   WHATSAPP_URL,
   openWhatsApp,
 } from "@/data/siteData";
-import { LegalSlug, labelToSlug } from "./LegalPageView";
+import { labelToSlug } from "./LegalPageView";
 
-interface MobileFooterProps {
-  onOpenLegal: (slug: LegalSlug) => void;
-}
-
-export default function MobileFooter({ onOpenLegal }: MobileFooterProps) {
+export default function MobileFooter() {
   return (
     <footer className="w-full bg-[#223542] px-4 pb-20 pt-6 text-white">
       {/* Top Badges Row */}
@@ -70,17 +67,16 @@ export default function MobileFooter({ onOpenLegal }: MobileFooterProps) {
         ))}
       </div>
 
-      {/* Legal Links -> Internal Working Pages */}
+      {/* Legal Links -> Real Internal Routes */}
       <div className="mt-6 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-[13px] font-medium text-white/95">
         {LEGAL_LINKS.map((label) => (
-          <button
+          <Link
             key={label}
-            type="button"
-            onClick={() => onOpenLegal(labelToSlug(label))}
-            className="cursor-pointer transition-colors hover:text-[#ffb80c]"
+            href={`/${labelToSlug(label)}`}
+            className="transition-colors hover:text-[#ffb80c]"
           >
             {label}
-          </button>
+          </Link>
         ))}
       </div>
 

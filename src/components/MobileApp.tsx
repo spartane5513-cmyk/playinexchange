@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { AppTab } from "@/data/siteData";
 import MobileHeader from "./MobileHeader";
 import HomeView from "./HomeView";
@@ -9,35 +10,43 @@ import CasinoSlotsView from "./CasinoSlotsView";
 import LegalPageView, { LegalSlug } from "./LegalPageView";
 import MobileFooter from "./MobileFooter";
 import BottomNav from "./BottomNav";
+import AuthModals, { AuthModalMode } from "./AuthModals";
 
-export default function MobileApp() {
+interface MobileAppProps {
+  legalSlug?: LegalSlug;
+}
+
+export default function MobileApp({ legalSlug }: MobileAppProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<AppTab>("home");
   const [subTitle, setSubTitle] = useState<string | undefined>(undefined);
-  const [legalSlug, setLegalSlug] = useState<LegalSlug | null>(null);
+  const [authModal, setAuthModal] = useState<AuthModalMode>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const handleNavigate = (tab: AppTab, title?: string) => {
-    setLegalSlug(null);
+    if (legalSlug) {
+      router.push("/");
+      return;
+    }
     setActiveTab(tab);
     setSubTitle(title);
     scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const handleOpenLegal = (slug: LegalSlug) => {
-    setLegalSlug(slug);
-    scrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
   return (
     <div className="font-app relative flex h-full w-full flex-col overflow-hidden bg-[#f0ece1]">
-      <MobileHeader onNavigate={(tab) => handleNavigate(tab)} />
+      <MobileHeader
+        onNavigate={(tab) => handleNavigate(tab)}
+        onOpenSignUp={() => setAuthModal("signup")}
+        onOpenLogin={() => setAuthModal("login")}
+      />
 
       <div
         ref={scrollRef}
         className="mobile-scroll flex-1 overflow-y-auto overflow-x-hidden"
       >
         {legalSlug ? (
-          <LegalPageView slug={legalSlug} onBack={() => setLegalSlug(null)} />
+          <LegalPageView slug={legalSlug} onBack={() => router.push("/")} />
         ) : (
           <>
             {activeTab === "home" && <HomeView onNavigate={handleNavigate} />}
@@ -57,12 +66,19 @@ export default function MobileApp() {
           </>
         )}
 
-        <MobileFooter onOpenLegal={handleOpenLegal} />
+        <MobileFooter />
       </div>
 
       <BottomNav
         activeTab={activeTab}
         onSelectTab={(tab) => handleNavigate(tab)}
+        onOpenAccount={() => setAuthModal("login")}
+      />
+
+      <AuthModals
+        mode={authModal}
+        onClose={() => setAuthModal(null)}
+        onSwitchMode={(m) => setAuthModal(m)}
       />
     </div>
   );

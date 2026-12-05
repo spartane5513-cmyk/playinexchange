@@ -1,13 +1,19 @@
 "use client";
 
 import React from "react";
-import { ASSETS, AppTab, openWhatsApp } from "@/data/siteData";
+import { ASSETS, AppTab } from "@/data/siteData";
 
 interface MobileHeaderProps {
   onNavigate: (tab: AppTab) => void;
+  onOpenSignUp: () => void;
+  onOpenLogin: () => void;
 }
 
-export default function MobileHeader({ onNavigate }: MobileHeaderProps) {
+export default function MobileHeader({
+  onNavigate,
+  onOpenSignUp,
+  onOpenLogin,
+}: MobileHeaderProps) {
   return (
     <div className="sticky top-0 z-30 w-full shrink-0 select-none">
       {/* Main Christmas Header */}
@@ -86,13 +92,13 @@ export default function MobileHeader({ onNavigate }: MobileHeaderProps) {
           </svg>
         </div>
 
-        {/* Sign Up & Login SVG Buttons -> Redirect to WhatsApp */}
+        {/* Sign Up & Login SVG Buttons -> Open Auth Modal */}
         <div className="relative z-10 flex items-center gap-2">
           <button
             type="button"
-            onClick={openWhatsApp}
+            onClick={onOpenSignUp}
             className="cursor-pointer transition-transform hover:brightness-105 active:scale-95"
-            aria-label="Sign Up on WhatsApp"
+            aria-label="Sign Up"
           >
             <img
               src={ASSETS.signUpBtn}
@@ -102,9 +108,9 @@ export default function MobileHeader({ onNavigate }: MobileHeaderProps) {
           </button>
           <button
             type="button"
-            onClick={openWhatsApp}
+            onClick={onOpenLogin}
             className="cursor-pointer transition-transform hover:brightness-105 active:scale-95"
-            aria-label="Login on WhatsApp"
+            aria-label="Login"
           >
             <img
               src={ASSETS.loginBtn}

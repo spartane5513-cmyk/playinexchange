@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-desktop: #1a120b;
+  --bg-mobile: #f0ece1;
+  --bg-header-grad: linear-gradient(-180deg, #414141 0%, #000000 100%);
+  --bg-news: #1f3340;
+  --bg-footer-mobile: #223542;
+  --bg-nav-dark: #1e323f;
+  --bg-nav-grad: linear-gradient(-180deg, #32617f 20%, #1f4258 91%);
+  --accent-gold: #ffb80c;
+  --accent-blue: #2789ce;
+  --accent-cyan: #6ac2ff;
+  --accent-red: #d9141e;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-rubik), "Rubik", sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #140f0a;
+  color: #212529;
+}
+
+.font-app {
+  font-family: var(--font-jakarta), var(--font-rubik), sans-serif;
+}
+
+/* Candy-cane Christmas border on game cards */
+.candy-border {
+  border: 3px solid transparent;
+  border-image: repeating-linear-gradient(
+      45deg,
+      #d9141e 0px,
+      #d9141e 12px,
+      #ffffff 12px,
+      #ffffff 18px
+    )
+    1;
+}
+
+/* Card bottom title overlay */
+.entrance-title {
+  background: linear-gradient(270deg, rgba(69, 94, 104, 0) 4%, #000000 97%);
+}
+
+/* Slanted Play Now button */
+.play-now-btn {
+  background: #ffb80c;
+  color: #000000;
+  clip-path: polygon(14px 0%, 100% 0%, 100% 100%, 0% 100%);
+  padding-left: 22px;
+  padding-right: 12px;
+}
+
+/* News ticker & payment marquee */
+@keyframes marqueeScroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.animate-payment-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 35s linear infinite;
+}
+
+/* Custom slim scrollbar */
+.slim-scroll::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.slim-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.slim-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 184, 12, 0.45);
+  border-radius: 9999px;
+}
+
+.mobile-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.mobile-scroll::-webkit-scrollbar-track {
+  background: #e3ded0;
+}
+
+.mobile-scroll::-webkit-scrollbar-thumb {
+  background: #9ca3af;
+  border-radius: 9999px;
 }

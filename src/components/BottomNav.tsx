@@ -148,18 +148,18 @@ export default function BottomNav({
         </div>
       )}
 
-      {/* Floating Green WhatsApp CTA Button (hidden while In-Play menu is open) */}
+      {/* Floating Green WhatsApp CTA Button (full-width) */}
       {!inPlayMenuOpen && (
-        <div className="pointer-events-none absolute bottom-[84px] left-3 right-16 z-40 flex justify-start">
+        <div className="pointer-events-none absolute bottom-[80px] left-3 right-3 z-40">
           <a
             href={WHATSAPP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="pointer-events-auto flex items-center gap-2.5 rounded-full bg-[#1fd159] px-5 py-2.5 text-[14px] font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.45)] transition-transform hover:scale-[1.03] hover:bg-[#19ba4e] active:scale-95"
+            className="pointer-events-auto flex w-full items-center justify-center gap-3 rounded-full bg-[#1fd159] px-6 py-3.5 text-[16px] font-bold text-white shadow-[0_6px_22px_rgba(0,0,0,0.45)] transition-transform hover:scale-[1.01] hover:bg-[#19ba4e] active:scale-95"
           >
             <svg
               viewBox="0 0 32 32"
-              className="h-6 w-6 shrink-0 fill-white"
+              className="h-7 w-7 shrink-0 fill-white"
               aria-hidden="true"
             >
               <path d="M16.004 2.667C8.64 2.667 2.667 8.64 2.667 16c0 2.347.613 4.64 1.773 6.667L2.667 29.333l6.84-1.747A13.28 13.28 0 0016.004 29.333C23.36 29.333 29.333 23.36 29.333 16S23.36 2.667 16.004 2.667zm7.76 18.88c-.32.907-1.853 1.733-2.573 1.84-.667.107-1.507.147-2.427-.147-.56-.173-1.28-.413-2.2-.813-3.867-1.667-6.387-5.56-6.587-5.813-.187-.253-1.573-2.093-1.573-3.987 0-1.893.987-2.827 1.347-3.213.347-.387.76-.48 1.013-.48.253 0 .507.013.733.027.24.013.547-.093.853.653.32.76 1.08 2.64 1.173 2.827.093.187.16.413.027.667-.12.253-.187.413-.373.627-.187.213-.387.48-.56.64-.187.187-.373.387-.16.76.213.373.947 1.56 2.027 2.52 1.4 1.24 2.573 1.627 2.947 1.813.373.187.587.16.8-.093.213-.253.92-1.067 1.16-1.44.24-.373.493-.307.827-.187.333.12 2.133 1.013 2.507 1.2.373.187.613.28.707.44.093.16.093.92-.227 1.827z" />
@@ -175,7 +175,9 @@ export default function BottomNav({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Customer Support WhatsApp"
-        className="absolute bottom-[60px] right-3.5 z-40 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#137dc5] text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95"
+        className={`absolute right-3.5 z-40 flex h-[48px] w-[48px] items-center justify-center rounded-full bg-[#137dc5] text-white shadow-[0_4px_14px_rgba(0,0,0,0.4)] transition-transform hover:scale-105 active:scale-95 ${
+          inPlayMenuOpen ? "bottom-[60px]" : "bottom-[140px]"
+        }`}
       >
         <svg
           viewBox="0 0 36 24"

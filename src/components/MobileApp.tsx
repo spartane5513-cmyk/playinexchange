@@ -14,11 +14,15 @@ import AuthModals, { AuthModalMode } from "./AuthModals";
 
 interface MobileAppProps {
   legalSlug?: LegalSlug;
+  initialTab?: AppTab;
 }
 
-export default function MobileApp({ legalSlug }: MobileAppProps) {
+export default function MobileApp({
+  legalSlug,
+  initialTab = "home",
+}: MobileAppProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState<AppTab>("home");
+  const [activeTab, setActiveTab] = useState<AppTab>(initialTab);
   const [subTitle, setSubTitle] = useState<string | undefined>(undefined);
   const [authModal, setAuthModal] = useState<AuthModalMode>(null);
   const scrollRef = useRef<HTMLDivElement>(null);

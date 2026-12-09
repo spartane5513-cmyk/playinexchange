@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://playinexchange99.com";
+const BASE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL || "https://playinexchange1.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = [

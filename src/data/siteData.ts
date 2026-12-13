@@ -16,7 +16,7 @@ export interface GameCard {
 
 export type AppTab = "home" | "exch" | "sports" | "in-play" | "casino" | "slots";
 
-export const WHATSAPP_URL = "https://wa.me/917424955761";
+export const WHATSAPP_URL = "https://walink.ai/playin";
 
 export function openWhatsApp() {
   if (typeof window !== "undefined") {
@@ -399,7 +399,7 @@ export const DESKTOP_SOCIALS = [
   {
     name: "Whatsapp",
     icon: "https://d2g8jl9s27zu.cloudfront.net/picdn/social_icons/sw1.svg",
-    href: "https://wa.me/917424955761",
+    href: "https://walink.ai/playin",
   },
   {
     name: "Facebook",
@@ -437,7 +437,7 @@ export const MOBILE_SOCIALS = [
   {
     name: "Whatsapp",
     icon: "https://d1gvwx1uptx1i3.cloudfront.net/pi/pd262026/images/social/whatsapp.svg",
-    href: "https://wa.me/917424955761",
+    href: "https://walink.ai/playin",
   },
   {
     name: "Telegram",
